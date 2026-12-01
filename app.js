@@ -6,7 +6,7 @@ const products=[
 ];
 let active="all";
 const cards=[...document.querySelectorAll(".product")], grid=document.getElementById("productGrid"), search=document.getElementById("searchInput"), sort=document.getElementById("sortSelect"), empty=document.getElementById("emptyState");
-function applyFilters(){const term=search.value.trim().toLowerCase();let visible=0;let ordered=[...cards];if(sort.value==="low")ordered.sort((a,b)=>+a.dataset.price- +b.dataset.price);if(sort.value==="high")ordered.sort((a,b)=>+b.dataset.price- +a.dataset.price);ordered.forEach(card=>{const match=(active==="all"||card.dataset.category===active)&&card.dataset.name.toLowerCase().includes(term);card.hidden=!match;if(match){visible++;grid.appendChild(card)}});empty.hidden=visible>0}
+function applyFilters(){const term=search.value.trim().toLowerCase();let visible=0;let ordered=[...cards];if(sort.value==="az")ordered.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));if(sort.value==="za")ordered.sort((a,b)=>b.dataset.name.localeCompare(a.dataset.name));ordered.forEach(card=>{const match=(active==="all"||card.dataset.category===active)&&card.dataset.name.toLowerCase().includes(term);card.hidden=!match;if(match){visible++;grid.appendChild(card)}});empty.hidden=visible>0}
 function setFilter(value){active=value;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===value));applyFilters()}
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
 document.querySelectorAll(".category-card").forEach(b=>b.addEventListener("click",()=>{setFilter(b.dataset.filter);document.getElementById("shop").scrollIntoView({behavior:"smooth"})}));
